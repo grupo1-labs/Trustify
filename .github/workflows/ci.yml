@@ -1,0 +1,108 @@
+# Unit tests of every package and the contract (forge), types, the dashboard build, and the integration tests
+# of the API and the indexer against PostgreSQL and RustFS. The Playwright suite and the Anvil end-to-end run
+# need a seeded chain and stay manual (docs/RUNBOOK.md, "Validate").
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Unit tests, contract and types
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: code
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: code/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: code/pnpm-lock.yaml
+
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.3
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Unit tests and forge tests
+        run: pnpm test
+
+      - name: Types
+        run: pnpm typecheck
+
+      - name: Dashboard build
+        run: pnpm --filter @poa/dashboard build
+
+  integration:
+    name: Integration (PostgreSQL and RustFS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: poa
+          POSTGRES_PASSWORD: poa
+          POSTGRES_DB: poa
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U poa -d poa"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+      rustfs:
+        image: rustfs/rustfs:1.0.0
+        env:
+          RUSTFS_ACCESS_KEY: rustfsadmin
+          RUSTFS_SECRET_KEY: rustfsadmin
+        ports:
+          - 9000:9000
+        options: >-
+          --health-cmd "curl -fs http://127.0.0.1:9000/health"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    defaults:
+      run:
+        working-directory: code
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: code/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: code/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: API
+        run: pnpm --filter @poa/api test:integration
+
+      - name: Indexer
+        run: pnpm --filter @poa/indexer test:integration

@@ -1,0 +1,128 @@
+# Release APK of the Android app (code/apps/mobile), arm64, for the Sepolia demo.
+# Runs on demand. The APK is a workflow artifact, and each build of main replaces the pre-release `android-latest`.
+# By default the app calls the API on the laptop at 192.168.77.1:3000: the laptop's address on the `phones` hotspot
+# (PhoneHotspot).
+#
+# EXPO_PUBLIC_* values are embedded in the APK. The optional secret EXPO_PUBLIC_RPC_URL sets the RPC;
+# without it the app uses its public Sepolia RPC. Variables (Settings → Variables) override the defaults below.
+name: Android APK
+
+# Manual only in the public repo: the APK points to the demo laptop on the team hotspot.
+on:
+  workflow_dispatch:
+
+# A new push to a pull request cancels its older build. On main every build finishes and publishes android-latest:
+# pushes of other parts (protocol library, lockfile) would otherwise cancel the app's build.
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    name: Build the release APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      # Replaces the pre-release android-latest after a build of main.
+      contents: write
+    env:
+      CI: 'true'
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL || 'http://192.168.77.1:3000' }}
+      EXPO_PUBLIC_CHAIN_ID: ${{ vars.EXPO_PUBLIC_CHAIN_ID || '11155111' }}
+      EXPO_PUBLIC_PROOF_OF_AID_ADDRESS: ${{ vars.EXPO_PUBLIC_PROOF_OF_AID_ADDRESS || '0x0F39e4a8A63ba8DbC2C5252D07d7390287E2E4E1' }}
+      EXPO_PUBLIC_RPC_URL: ${{ secrets.EXPO_PUBLIC_RPC_URL }}
+    defaults:
+      run:
+        working-directory: code
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: code/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: code/pnpm-lock.yaml
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check the app (types and unit tests)
+        run: |
+          pnpm --filter mobile typecheck
+          pnpm --filter mobile test
+
+      - name: Generate the native project
+        working-directory: code/apps/mobile
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Build the release APK (arm64)
+        working-directory: code/apps/mobile/android
+        # Two workers: the native build runs out of memory on a standard runner with the default parallelism.
+        run: ./gradlew app:assembleRelease -PreactNativeArchitectures=arm64-v8a --max-workers=2
+
+      - name: Name the APK and its checksum
+        id: apk
+        working-directory: code/apps/mobile
+        run: |
+          version=$(node -p "require('./app.json').expo.version")
+          name="trustify-sepolia-v${version}-${GITHUB_SHA::7}.apk"
+          mkdir -p dist
+          cp android/app/build/outputs/apk/release/app-release.apk "dist/${name}"
+          (cd dist && sha256sum "${name}" > "${name}.sha256")
+          echo "name=${name}" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(cut -d' ' -f1 "dist/${name}.sha256")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.apk.outputs.name }}
+          path: code/apps/mobile/dist/
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Publish the APK as the pre-release android-latest
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        working-directory: code/apps/mobile
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          notes="Release APK of main at ${GITHUB_SHA::7}, built by run ${GITHUB_RUN_ID}.
+
+          - SHA-256: \`${{ steps.apk.outputs.sha256 }}\`
+          - API: \`${EXPO_PUBLIC_API_URL}\`; chain ${EXPO_PUBLIC_CHAIN_ID}; contract \`${EXPO_PUBLIC_PROOF_OF_AID_ADDRESS}\`
+          - Signed with the debug keystore of the Expo template: demo only.
+
+          This pre-release is replaced by every build of main."
+          gh release delete android-latest --cleanup-tag --yes || true
+          gh release create android-latest dist/* --target "$GITHUB_SHA" --prerelease \
+            --title "Android APK · main ${GITHUB_SHA::7}" --notes "$notes"
+
+      - name: Summary
+        run: |
+          {
+            echo "### Android APK"
+            echo ""
+            echo "| | |"
+            echo "| --- | --- |"
+            echo "| File | \`${{ steps.apk.outputs.name }}\` |"
+            echo "| SHA-256 | \`${{ steps.apk.outputs.sha256 }}\` |"
+            echo "| API | \`${EXPO_PUBLIC_API_URL}\`: the laptop on the PhoneHotspot network (\`phones on\`) |"
+            echo "| Chain / contract | ${EXPO_PUBLIC_CHAIN_ID} / \`${EXPO_PUBLIC_PROOF_OF_AID_ADDRESS}\` |"
+            echo "| RPC | $([ -n "${EXPO_PUBLIC_RPC_URL}" ] && echo 'secret EXPO_PUBLIC_RPC_URL' || echo 'public Sepolia RPC (app default)') |"
+            echo "| Signing | debug keystore of the Expo template: demo only |"
+          } >> "$GITHUB_STEP_SUMMARY"

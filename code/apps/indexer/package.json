@@ -1,0 +1,24 @@
+{
+  "name": "@poa/indexer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=../../.env src/main.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "test:integration": "node --env-file-if-exists=../../.env --test \"test/integration/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "seed:sepolia": "node --env-file=../../.env scripts/seed-sepolia.ts"
+  },
+  "dependencies": {
+    "@poa/protocol": "workspace:*",
+    "fastify": "^5.12.5",
+    "postgres": "^3.4.9",
+    "viem": "^2.56.8",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "presence_nonces" ADD COLUMN "signal" jsonb;

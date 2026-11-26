@@ -1,0 +1,135 @@
+{
+  "description": "Golden vectors for @poa/protocol v0. Regenerate with `pnpm contracts:generate`; never edit by hand.",
+  "knownAnswers": {
+    "sha256OfAbc": "0xba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "keccak256OfEmpty": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+  },
+  "canonicalJson": [
+    {
+      "input": {
+        "9": 0,
+        "10": 1,
+        "b": [
+          3,
+          {
+            "z": null,
+            "a": true
+          }
+        ],
+        "a": "é\n"
+      },
+      "output": "{\"10\":1,\"9\":0,\"a\":\"é\\n\",\"b\":[3,{\"a\":true,\"z\":null}]}"
+    }
+  ],
+  "eip712": {
+    "domain": {
+      "name": "ProofOfAid",
+      "version": "1",
+      "chainId": 11155111,
+      "verifyingContract": "0x1111111111111111111111111111111111111111"
+    },
+    "domainSeparator": "0x7ec7bcfea148ac6be74390bec2979a5d945d5ce08b252814b91dea4cb82c467b",
+    "transferRecordType": "TransferRecord(bytes32 packageId,uint64 seq,bytes32 prevHead,address from,address to,bytes32 jobId,uint8 outcome,bytes32 contentsRoot,bytes32 manifestHash,bytes32 evidenceRoot,bytes32 challenge,uint64 deadline)",
+    "transferRecordTypehash": "0x7774d7d6b1cd3858b7dedcf541409f642cdf4c2e2ca1d302e9e328c25577b197",
+    "deviceCertificateType": "DeviceCertificate(address participant,bytes devicePublicKey,string platform,bytes32 attestationHash,uint64 issuedAt)",
+    "record": {
+      "packageId": "0x2b2a10a88fa70a948d9d55253300fe3305a501442b8b5ecba85acb11e59c0c91",
+      "seq": 2,
+      "prevHead": "0xd5243ff9d41169630a2ae5e9bddf4fc52454f68b59f1c353835f6e80e88b861d",
+      "from": "0xea6c288483cb6f1ca0790bd3b04d37e836d2e00c",
+      "to": "0xd0d1e24ffc967b123637703bfe076ae6e3cdd4c5",
+      "jobId": "0xf6b7122ff8ba30ac495236b6418d990df8f26d0a96fada097027091af999aa63",
+      "outcome": 3,
+      "contentsRoot": "0xc6ccd105d8a8feb1478a45a370ba5f2ee62e9ccf8579c87d77d6455b9fd4fd04",
+      "manifestHash": "0xe25e6c4d4801fc59501c264514d29b7637969f014a9458782e6a228adea494bf",
+      "evidenceRoot": "0x9a169320367e35cdeaa26bc11578960ba894e6f4a7ed3bc701173721e5ecae4d",
+      "challenge": "0x9064d5c2e7a1b7608f50e50dfd1e0b3615ead9870b78562b26ae1781ac8a3309",
+      "deadline": 1790003600
+    },
+    "structHash": "0x36f5314c33dd697401358fff02ddc1c94ec653bac157ac9f8384c5f78a93a23b",
+    "digest": "0x273caacfc6c694d41956e1dc4b65387f114d13daeade5a8df708a75995556983",
+    "signers": {
+      "sender": "0xeA6c288483CB6F1CA0790Bd3B04D37E836d2e00C",
+      "receiver": "0xd0D1E24FFc967b123637703BfE076AE6e3CdD4C5",
+      "notary": "0xe8d019BcDBED234b5b4AAbA9233809B93a9B6BA3"
+    },
+    "signatures": {
+      "sender": "0x430ce04fb3af56f243b6f17313d0e9673dddf759fa47cb62165124ebbebf76aa405bee60a3eaf73b3c8401b7b25d653c6f1ba5a2740d16e02f3883e734bbb1ec1b",
+      "receiver": "0x65dfdbcd2a109a030fd2726d9c55076c8150bda37d7caeb8e3b9c38d65efe3f663604c91310cd6f583e86b9b9ff48e032cc00fcd94afcf7d0bc2cbfe6585bffb1b",
+      "notary": "0xd7e5b8da34523c83d4168533e5994abfde5666b259bd3d88eb0eaca54e201317746eaa0446b90a3f8b0ef8be2e873894903f137c13a25514480b9dbed50bd0ad1b"
+    }
+  },
+  "initialHead": {
+    "packageId": "0x2b2a10a88fa70a948d9d55253300fe3305a501442b8b5ecba85acb11e59c0c91",
+    "contentsRoot": "0x1fbe91ba0a79d740ca44cf9420958cbd3b24af3d81686f984588b27d37069f1f",
+    "initialCustodian": "0xea6c288483cb6f1ca0790bd3b04d37e836d2e00c",
+    "head": "0x9a391492cf475bbc233dbb9894f7097668d247c8661f398ae625323056979102"
+  },
+  "contentsRoot": {
+    "declared": [
+      {
+        "itemId": "0x0d574225740ea8723ced91d6b3cdea62173c8bff344cbb9dc2aa628db5a7bb72",
+        "quantity": 5,
+        "description": "Food box, 12 kg",
+        "salt": "0xf6c98c5ca7e509c7555af546ee9d2a311752aa912194fa556b72d5ffb685f62b"
+      },
+      {
+        "itemId": "0x5da522c740f6f1f4cbe4c7b467214736fc2125d7c0439c4673b7e963f1470fbb",
+        "quantity": 2,
+        "description": "Hygiene kit",
+        "salt": "0x925ed4955dfd51518a096149beed1a4e3be8a68e871de40074ff60ebbc7806aa"
+      }
+    ],
+    "rootBefore": "0x1fbe91ba0a79d740ca44cf9420958cbd3b24af3d81686f984588b27d37069f1f",
+    "received": [
+      {
+        "itemId": "0x0d574225740ea8723ced91d6b3cdea62173c8bff344cbb9dc2aa628db5a7bb72",
+        "quantity": 4,
+        "description": "Food box, 12 kg",
+        "salt": "0xf6c98c5ca7e509c7555af546ee9d2a311752aa912194fa556b72d5ffb685f62b"
+      },
+      {
+        "itemId": "0x5da522c740f6f1f4cbe4c7b467214736fc2125d7c0439c4673b7e963f1470fbb",
+        "quantity": 2,
+        "description": "Hygiene kit",
+        "salt": "0x925ed4955dfd51518a096149beed1a4e3be8a68e871de40074ff60ebbc7806aa"
+      }
+    ],
+    "rootAfter": "0xc6ccd105d8a8feb1478a45a370ba5f2ee62e9ccf8579c87d77d6455b9fd4fd04"
+  },
+  "evidenceRoot": {
+    "leaves": [
+      {
+        "sha256": "0x4a39053963f0aeb505af792ece9390d1bb330cd870be1429ad71a13b9e860786",
+        "metadataHash": "0xa2cd442b749520a4a130c2c01b5fe18ff0aac81cb69340eed1e03b7e92b3bc75"
+      },
+      {
+        "sha256": "0x2f4c9c4b758a230dc406111d1003309952591c5707afff0aa49769e513549e36",
+        "metadataHash": "0xfb792a3f5530f4705610666af651b6248e8dc84608d7f17d2e25034d690c8a02"
+      }
+    ],
+    "root": "0x9a169320367e35cdeaa26bc11578960ba894e6f4a7ed3bc701173721e5ecae4d"
+  },
+  "receiptCommitment": {
+    "receiptToken": "0x4bfab0b2cb6a5e1d7ee8d6698d49285fc725491d7446068c9b8611fbbf702d34",
+    "packageId": "0x2b2a10a88fa70a948d9d55253300fe3305a501442b8b5ecba85acb11e59c0c91",
+    "commitment": "0xceb2ae603299a310f5553e756900b7a3e650474eecdbee7d8428d3f374cea72b"
+  },
+  "assessmentCommitment": {
+    "verdict": 1,
+    "salt": "0x50f68726c9882db990054cc943418b93b795ada4e863009b29ad0b0ba26ebaf8",
+    "evidenceRoot": "0x9a169320367e35cdeaa26bc11578960ba894e6f4a7ed3bc701173721e5ecae4d",
+    "jobId": "0xc1dfd25ac7bbbba624a058d4b1687968eef52a17283faad105c52ed608e25f09",
+    "commitment": "0xd98f6f8543ad4d5834bd96e1caf2ff4d95e9799dcbd1f04c447b7ad451b461ef"
+  },
+  "manifest": {
+    "fixture": "fixtures/manifest.exception.json",
+    "manifestHash": "0xe25e6c4d4801fc59501c264514d29b7637969f014a9458782e6a228adea494bf"
+  },
+  "device": {
+    "publicKey": "0x04843ba8b1b7964ec27b32d3c9fa33cddd7a382a34cc7c5be7b5c926f3448c8207c309b99b1771b7618ca8a5c2e123289cafee7f91c50d119d9d662daa4c1288ad",
+    "deviceId": "0xc35a0634c4501db273da51e27225e9b9c5db2f6bd894ce785ed908c8746ba7a9",
+    "approvalMessage": "0x273caacfc6c694d41956e1dc4b65387f114d13daeade5a8df708a75995556983",
+    "approvalSignature": "0xe06b304657f326e8eb41ee4638427cd4d337ddf95f65ac749d89516bb36efc2f22c4ede8030e5f91ecc5228f5d60072345f5e0c2af2cb95f87248314463f9b10"
+  }
+}

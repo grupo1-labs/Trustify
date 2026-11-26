@@ -1,0 +1,27 @@
+{
+  "name": "@poa/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./derive": "./src/derive.ts",
+    "./decode": "./src/decode.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "generate": "node scripts/contract.ts && node scripts/vectors.ts"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.4.0",
+    "@openzeppelin/merkle-tree": "^1.0.8",
+    "viem": "^2.56.8",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "solc": "0.8.37",
+    "typescript": "^7.0.2"
+  }
+}

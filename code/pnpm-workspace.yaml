@@ -1,0 +1,28 @@
+packages:
+  - apps/*
+  - contracts
+  - packages/*
+
+# pnpm 11 asks for a decision on install scripts.
+allowBuilds:
+  # drizzle-kit works without the esbuild script.
+  esbuild: false
+  # Its postinstall script only prints a version warning.
+  protobufjs: false
+
+minimumReleaseAgeExclude:
+  - '@expo/cli@57.0.27'
+  - '@expo/router-server@57.0.11'
+  - '@expo/ui@57.0.20'
+  - babel-preset-expo@57.0.13
+  - expo-build-properties@57.0.22
+  - expo-glass-effect@57.0.4
+  - expo-linking@57.0.11
+  - expo-location@57.0.20
+  - expo-modules-core@57.0.19
+  - expo-modules-jsi@57.1.1
+  - expo-router@57.0.23
+  - expo@57.0.25
+
+# Expo documents this as the fix when a React Native library fails with isolated installs.
+nodeLinker: hoisted

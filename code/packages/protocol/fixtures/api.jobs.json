@@ -1,0 +1,50 @@
+{
+  "jobs": [
+    {
+      "jobId": "0x1c46c063b61691fca54ea8b3ebd20c43c2910ceb40d6aa07f96d99c12001f1f1",
+      "packageId": "0x2b2a10a88fa70a948d9d55253300fe3305a501442b8b5ecba85acb11e59c0c91",
+      "kind": "CUSTODY",
+      "state": "IN_PROGRESS",
+      "leg": 1,
+      "terms": {
+        "schema": "poa.job-terms/0",
+        "kind": "TRANSPORT",
+        "origin": "NGO warehouse A",
+        "destination": "Distribution point B",
+        "instructions": "Keep the boxes dry. Photograph the label at each handover."
+      },
+      "termsHash": "0x9f5ccb5de60bce0b2203160ca2e9fdc54d10b3504369d7b6ed5459bf0fec543e",
+      "budgetWei": "3000000000000000",
+      "requiredStakeWei": "1000000000000000",
+      "rewardWei": "2000000000000000",
+      "taker": "0xea6c288483cb6f1ca0790bd3b04d37e836d2e00c",
+      "takerOrgId": "0x27470f582cd3c831df890d13035259a7d241235894e008b715b88422a25a2956",
+      "biddingEndsSec": 1789992800,
+      "deadlineSec": 1790086400,
+      "frozenWei": "0"
+    },
+    {
+      "jobId": "0xf6b7122ff8ba30ac495236b6418d990df8f26d0a96fada097027091af999aa63",
+      "packageId": "0x2b2a10a88fa70a948d9d55253300fe3305a501442b8b5ecba85acb11e59c0c91",
+      "kind": "CUSTODY",
+      "state": "OPEN",
+      "leg": 2,
+      "terms": {
+        "schema": "poa.job-terms/0",
+        "kind": "LAST_MILE",
+        "origin": "Distribution point B",
+        "destination": "Beneficiary (with phone)",
+        "instructions": "Keep the boxes dry. Photograph the label at each handover."
+      },
+      "termsHash": "0xd7704d4802d871f1113967a58482c8cc028ee4b0fce339e7e22c2adad18bbd6d",
+      "budgetWei": "2000000000000000",
+      "requiredStakeWei": "1000000000000000",
+      "rewardWei": "1500000000000000",
+      "taker": "0xd0d1e24ffc967b123637703bfe076ae6e3cdd4c5",
+      "takerOrgId": "0xa3aa88b0fba2c4203f65950f596d8fc6895a32198cdd0857f02a22ca19f15dea",
+      "biddingEndsSec": 1790003600,
+      "deadlineSec": 1790172800,
+      "frozenWei": "0"
+    }
+  ]
+}

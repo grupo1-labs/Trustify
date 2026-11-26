@@ -1,0 +1,290 @@
+{
+  "manifest": {
+    "schema": "poa.custody-manifest/0",
+    "chainId": 11155111,
+    "contract": "0x1111111111111111111111111111111111111111",
+    "package": {
+      "packageId": "0x2b2a10a88fa70a948d9d55253300fe3305a501442b8b5ecba85acb11e59c0c91",
+      "contentsRootBefore": "0x1fbe91ba0a79d740ca44cf9420958cbd3b24af3d81686f984588b27d37069f1f",
+      "contentsRootAfter": "0xc6ccd105d8a8feb1478a45a370ba5f2ee62e9ccf8579c87d77d6455b9fd4fd04"
+    },
+    "transfer": {
+      "sessionId": "00000000-0000-4000-8000-000000000001",
+      "seq": 2,
+      "prevHead": "0xd5243ff9d41169630a2ae5e9bddf4fc52454f68b59f1c353835f6e80e88b861d",
+      "from": "0xea6c288483cb6f1ca0790bd3b04d37e836d2e00c",
+      "to": "0xd0d1e24ffc967b123637703bfe076ae6e3cdd4c5",
+      "outcome": "ACCEPTED_WITH_EXCEPTION",
+      "kind": "HANDOVER"
+    },
+    "job": {
+      "completedJobId": "0x1c46c063b61691fca54ea8b3ebd20c43c2910ceb40d6aa07f96d99c12001f1f1",
+      "startedJobId": "0xf6b7122ff8ba30ac495236b6418d990df8f26d0a96fada097027091af999aa63"
+    },
+    "contents": [
+      {
+        "itemId": "0x0d574225740ea8723ced91d6b3cdea62173c8bff344cbb9dc2aa628db5a7bb72",
+        "description": "Food box, 12 kg",
+        "salt": "0xf6c98c5ca7e509c7555af546ee9d2a311752aa912194fa556b72d5ffb685f62b",
+        "declaredQuantity": 5,
+        "receivedQuantity": 4
+      },
+      {
+        "itemId": "0x5da522c740f6f1f4cbe4c7b467214736fc2125d7c0439c4673b7e963f1470fbb",
+        "description": "Hygiene kit",
+        "salt": "0x925ed4955dfd51518a096149beed1a4e3be8a68e871de40074ff60ebbc7806aa",
+        "declaredQuantity": 2,
+        "receivedQuantity": 2
+      }
+    ],
+    "rejection": null,
+    "exception": {
+      "reasonClass": "MISSING",
+      "description": "One food box is missing at handover.",
+      "notTaken": [],
+      "evidenceIds": [
+        "00000000-0000-4000-8000-00000000000c"
+      ],
+      "affectedSeq": null
+    },
+    "senderPosition": {
+      "position": "CONTESTED",
+      "statement": "Five boxes were loaded at the warehouse.",
+      "evidenceIds": []
+    },
+    "challenge": {
+      "value": "0x9064d5c2e7a1b7608f50e50dfd1e0b3615ead9870b78562b26ae1781ac8a3309",
+      "issuedAt": 1790000000000,
+      "expiresAt": 1790000600000
+    },
+    "participants": [
+      {
+        "role": "SENDER",
+        "address": "0xea6c288483cb6f1ca0790bd3b04d37e836d2e00c",
+        "orgId": "0x27470f582cd3c831df890d13035259a7d241235894e008b715b88422a25a2956",
+        "certificate": {
+          "participant": "0xea6c288483cb6f1ca0790bd3b04d37e836d2e00c",
+          "devicePublicKey": "0x04843ba8b1b7964ec27b32d3c9fa33cddd7a382a34cc7c5be7b5c926f3448c8207c309b99b1771b7618ca8a5c2e123289cafee7f91c50d119d9d662daa4c1288ad",
+          "platform": "android",
+          "attestationHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "issuedAt": 1789913600,
+          "signature": "0x83502a13e2b33e1a2d08774fb7d3bf0b545ed62e01f491cb2226c63dad9d837565d41918325fb9c9a87fc9d6a9ae998f0257e73dffcd23d657622e8de7ec01071b"
+        },
+        "context": {
+          "platform": "android",
+          "osVersion": "16",
+          "appVersion": "0.1.0",
+          "model": "Pixel 9",
+          "connectivity": "CELLULAR"
+        }
+      },
+      {
+        "role": "RECEIVER",
+        "address": "0xd0d1e24ffc967b123637703bfe076ae6e3cdd4c5",
+        "orgId": "0xa3aa88b0fba2c4203f65950f596d8fc6895a32198cdd0857f02a22ca19f15dea",
+        "certificate": {
+          "participant": "0xd0d1e24ffc967b123637703bfe076ae6e3cdd4c5",
+          "devicePublicKey": "0x0419991fa0dd5d435e2379aba6e558e05346d548687aefb33ac29af364960dcf5c71c79f509f634b11e57f4649357cc636dcfc5169260beb806c28a435ac91eaae",
+          "platform": "android",
+          "attestationHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "issuedAt": 1789913600,
+          "signature": "0xda7d99f5ed8e97b24dd9528ff5e3af6561e3dcf6e922432f5900b50240f08e5c6d6abe88b8a4f7e9fa82e2542728f00499a73f803ff797cd5de4fdbba2dfda0c1b"
+        },
+        "context": {
+          "platform": "android",
+          "osVersion": "15",
+          "appVersion": "0.1.0",
+          "model": "Galaxy A55",
+          "connectivity": "WIFI"
+        }
+      }
+    ],
+    "evidence": {
+      "root": "0x9a169320367e35cdeaa26bc11578960ba894e6f4a7ed3bc701173721e5ecae4d",
+      "items": [
+        {
+          "metadata": {
+            "evidenceId": "00000000-0000-4000-8000-00000000000b",
+            "sessionId": "00000000-0000-4000-8000-000000000001",
+            "challenge": "0x9064d5c2e7a1b7608f50e50dfd1e0b3615ead9870b78562b26ae1781ac8a3309",
+            "type": "PHOTO",
+            "sha256": "0x4a39053963f0aeb505af792ece9390d1bb330cd870be1429ad71a13b9e860786",
+            "sizeBytes": 45,
+            "mime": "image/jpeg",
+            "capturedAt": 1790000060000,
+            "location": {
+              "latE7": 367213000,
+              "lonE7": -44214000,
+              "accuracyM": 8,
+              "source": "FUSED",
+              "observedAt": 1790000059100,
+              "mocked": false
+            }
+          },
+          "deviceId": "0xf3c61d93fb2c68b5e266fe63f3c1ba510cbda76bfb291127c6db695e7c1f0053",
+          "deviceSignature": "0x8e1593568d057af8106ab48f1919bc0ef86e7a415f25cfb55a2dfb5b8db316f71b25456755728f4bc46ebbc17ad885819f23ec8bfc8c4b460d9eb5d0ec44e3d7",
+          "receivedAt": 1790000062400
+        },
+        {
+          "metadata": {
+            "evidenceId": "00000000-0000-4000-8000-00000000000c",
+            "sessionId": "00000000-0000-4000-8000-000000000001",
+            "challenge": "0x9064d5c2e7a1b7608f50e50dfd1e0b3615ead9870b78562b26ae1781ac8a3309",
+            "type": "PHOTO",
+            "sha256": "0x2f4c9c4b758a230dc406111d1003309952591c5707afff0aa49769e513549e36",
+            "sizeBytes": 36,
+            "mime": "image/jpeg",
+            "capturedAt": 1790000075000,
+            "location": {
+              "latE7": 367213000,
+              "lonE7": -44214000,
+              "accuracyM": 8,
+              "source": "FUSED",
+              "observedAt": 1790000074100,
+              "mocked": false
+            }
+          },
+          "deviceId": "0xf3c61d93fb2c68b5e266fe63f3c1ba510cbda76bfb291127c6db695e7c1f0053",
+          "deviceSignature": "0x3f5987b2138b024a64d5adfd900d3aca9f7dbb0f216189d7379db24ee72b08143d931e5dd66833770bea9f471dd444066af21db98abfacd51d9805df1a44435a",
+          "receivedAt": 1790000077400
+        }
+      ]
+    },
+    "storage": {
+      "receipts": [
+        {
+          "sha256": "0x4a39053963f0aeb505af792ece9390d1bb330cd870be1429ad71a13b9e860786",
+          "objectKey": "sha256/4a39053963f0aeb505af792ece9390d1bb330cd870be1429ad71a13b9e860786",
+          "versionId": "v-1",
+          "storedAt": 1790000062700,
+          "retainUntil": 1790086462400,
+          "ciphertextSha256": "0x4b287a7d9775e5515b7c65802f118542ac59bcb092be4fc84aa4b0e8925528db"
+        },
+        {
+          "sha256": "0x2f4c9c4b758a230dc406111d1003309952591c5707afff0aa49769e513549e36",
+          "objectKey": "sha256/2f4c9c4b758a230dc406111d1003309952591c5707afff0aa49769e513549e36",
+          "versionId": "v-2",
+          "storedAt": 1790000077700,
+          "retainUntil": 1790086477400,
+          "ciphertextSha256": "0xf5b21c4f3b434b16ea38d9e54a56ea936899217d86491ef5f27f4db0115f73c5"
+        }
+      ]
+    },
+    "proximity": {
+      "level": "PL3",
+      "signals": [
+        {
+          "statement": {
+            "sessionId": "00000000-0000-4000-8000-000000000001",
+            "method": "QR",
+            "scannerRole": "RECEIVER",
+            "nonce": "0x579494976aef9ce50198c1cd0a4fae6b9a059d926ba21b53fb5ef87873f2659f",
+            "scannedAt": 1790000021000,
+            "location": {
+              "latE7": 367213010,
+              "lonE7": -44214020,
+              "accuracyM": 9,
+              "source": "FUSED",
+              "observedAt": 1790000020000,
+              "mocked": false
+            }
+          },
+          "nonceIssuedAt": 1790000018000,
+          "receivedAt": 1790000021180,
+          "deviceId": "0xf3c61d93fb2c68b5e266fe63f3c1ba510cbda76bfb291127c6db695e7c1f0053",
+          "deviceSignature": "0xa19edd6707e96c0fccdb2d8df132154f32a3b74ad87e4861645d04bd890b845e627c30f8e44498578d6c37f2a903f4db964e83fecf3302c75315a997c8d6d410"
+        },
+        {
+          "statement": {
+            "sessionId": "00000000-0000-4000-8000-000000000001",
+            "method": "QR",
+            "scannerRole": "SENDER",
+            "nonce": "0x79e60c4771cb5f0ddf6e52a8deaf8620e37b972d3cc9d52e8138d506e3901985",
+            "scannedAt": 1790000027000,
+            "location": {
+              "latE7": 367213090,
+              "lonE7": -44214020,
+              "accuracyM": 7,
+              "source": "FUSED",
+              "observedAt": 1790000020000,
+              "mocked": false
+            }
+          },
+          "nonceIssuedAt": 1790000024000,
+          "receivedAt": 1790000027180,
+          "deviceId": "0xc35a0634c4501db273da51e27225e9b9c5db2f6bd894ce785ed908c8746ba7a9",
+          "deviceSignature": "0xedbac7bf9d65abe9455634dd5fdd6f71c5ba58be581d1d6c211bd803316b98aa5154745163b59d884f1c5502a1d26eff37163319772a6a3756c56736197e2ca7"
+        }
+      ],
+      "locationStatus": "CONSISTENT",
+      "distanceM": 9,
+      "thresholds": {
+        "maxAccuracyM": 50,
+        "maxDistanceM": 100
+      }
+    },
+    "clock": {
+      "milestones": [
+        {
+          "name": "SESSION_OPENED",
+          "serverTime": 1790000000000
+        },
+        {
+          "name": "PROXIMITY_VERIFIED",
+          "serverTime": 1790000027180
+        },
+        {
+          "name": "EVIDENCE_STORED",
+          "serverTime": 1790000078000
+        },
+        {
+          "name": "DECISION_RECORDED",
+          "serverTime": 1790000090000
+        },
+        {
+          "name": "MANIFEST_ISSUED",
+          "serverTime": 1790000120000
+        }
+      ],
+      "devices": [
+        {
+          "role": "SENDER",
+          "declaredTime": 1789999998800,
+          "serverTime": 1790000000000
+        },
+        {
+          "role": "RECEIVER",
+          "declaredTime": 1790000020900,
+          "serverTime": 1790000021180
+        }
+      ]
+    },
+    "session": {
+      "errors": 0,
+      "interruptions": 1,
+      "retries": 1
+    }
+  },
+  "manifestHash": "0xe25e6c4d4801fc59501c264514d29b7637969f014a9458782e6a228adea494bf",
+  "record": {
+    "packageId": "0x2b2a10a88fa70a948d9d55253300fe3305a501442b8b5ecba85acb11e59c0c91",
+    "seq": 2,
+    "prevHead": "0xd5243ff9d41169630a2ae5e9bddf4fc52454f68b59f1c353835f6e80e88b861d",
+    "from": "0xea6c288483cb6f1ca0790bd3b04d37e836d2e00c",
+    "to": "0xd0d1e24ffc967b123637703bfe076ae6e3cdd4c5",
+    "jobId": "0xf6b7122ff8ba30ac495236b6418d990df8f26d0a96fada097027091af999aa63",
+    "outcome": 3,
+    "contentsRoot": "0xc6ccd105d8a8feb1478a45a370ba5f2ee62e9ccf8579c87d77d6455b9fd4fd04",
+    "manifestHash": "0xe25e6c4d4801fc59501c264514d29b7637969f014a9458782e6a228adea494bf",
+    "evidenceRoot": "0x9a169320367e35cdeaa26bc11578960ba894e6f4a7ed3bc701173721e5ecae4d",
+    "challenge": "0x9064d5c2e7a1b7608f50e50dfd1e0b3615ead9870b78562b26ae1781ac8a3309",
+    "deadline": 1790003600
+  },
+  "domain": {
+    "name": "ProofOfAid",
+    "version": "1",
+    "chainId": 11155111,
+    "verifyingContract": "0x1111111111111111111111111111111111111111"
+  },
+  "digest": "0x273caacfc6c694d41956e1dc4b65387f114d13daeade5a8df708a75995556983"
+}

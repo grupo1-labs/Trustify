@@ -1,0 +1,62 @@
+{
+  "note": "SIMULATED labels for the demo. Organisations have no name on-chain. Written by apps/indexer/scripts/seed-sepolia.ts.",
+  "accounts": {
+    "0xd4c1b5f4d84cfb9c2bb9c53b33cb4c1450d8b644": {
+      "name": "NonGovOrg",
+      "role": "NGO"
+    },
+    "0x8c0a0b8f6a7bdb17e3ed214ea9fe9ca0396f9542": {
+      "name": "Notary",
+      "role": "Platform operator"
+    },
+    "0x0ea06971cfee674d8c6c077d82eb030de789ace9": {
+      "name": "Mensajería Guadalhorce",
+      "role": "Carrier (smoke tests)"
+    },
+    "0x8c3a263892fa7b378bb06a2582b7175240afe43f": {
+      "name": "Reparto Rápido",
+      "role": "Carrier (smoke tests)"
+    },
+    "0x3c53fb9e23c613b207f76cf202c01dcbf4ae5c10": {
+      "name": "Rápidos Costa del Sol",
+      "role": "Carrier"
+    },
+    "0x8d5b2738ba7e3500e69fde70eca9e89c38ce8710": {
+      "name": "Transportes Sur",
+      "role": "Carrier"
+    },
+    "0xf6458040f9ee54f80dc7b67450d7a1316c81792a": {
+      "name": "Logística Axarquía",
+      "role": "Carrier"
+    },
+    "0xd5667d8dfd5c84297e8c61b649cdcf3124dea659": {
+      "name": "Beneficiary · demo phone",
+      "role": "Beneficiary"
+    }
+  },
+  "packages": {
+    "0x318ca995e4d14aba6701cb75ad880eaaeb790e63515ddeb4b40bb4de4761a3a7": {
+      "name": "PKG-A",
+      "destination": "Málaga, demo beneficiary",
+      "legs": [
+        "NonGovOrg warehouse · Calle Alfred Nobel, Polígono Guadalhorce, 29004 Málaga → Puerto Seco de Antequera · Centro Logístico de Andalucía, 29200 Antequera",
+        "Puerto Seco de Antequera · Centro Logístico de Andalucía, 29200 Antequera → Plaza de la Merced · Plaza de la Merced, 29012 Málaga"
+      ],
+      "contents": [
+        "5 × Food box, 12 kg",
+        "2 × Hygiene kit"
+      ]
+    },
+    "0x8d4783ec11cc9b606bc27fac7c38d81c897fc37e1dd9112c4ac01ceb2aca7cc9": {
+      "name": "PKG-B",
+      "destination": "Málaga, demo beneficiary",
+      "legs": [
+        "NonGovOrg warehouse · Calle Alfred Nobel, Polígono Guadalhorce, 29004 Málaga → Puerto Seco de Antequera · Centro Logístico de Andalucía, 29200 Antequera",
+        "Puerto Seco de Antequera · Centro Logístico de Andalucía, 29200 Antequera → Plaza de la Merced · Plaza de la Merced, 29012 Málaga"
+      ],
+      "contents": [
+        "2 × Box of eggs, 30 eggs"
+      ]
+    }
+  }
+}

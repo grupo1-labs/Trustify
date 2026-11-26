@@ -1,0 +1,12 @@
+{
+  "chainId": 11155111,
+  "deploymentBlock": 11778744,
+  "proofOfAid": "0x0F39e4a8A63ba8DbC2C5252D07d7390287E2E4E1",
+  "roles": {
+    "admin": "0xd4c1B5f4D84CFB9c2bB9C53B33cB4C1450D8b644",
+    "arbiter": "0xd4c1B5f4D84CFB9c2bB9C53B33cB4C1450D8b644",
+    "identityAttester": "0xd4c1B5f4D84CFB9c2bB9C53B33cB4C1450D8b644",
+    "ngo": "0xd4c1B5f4D84CFB9c2bB9C53B33cB4C1450D8b644",
+    "notary": "0x8C0A0b8f6A7bdB17e3ed214Ea9Fe9CA0396F9542"
+  }
+}

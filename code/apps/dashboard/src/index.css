@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Light theme. Neutral surfaces, one teal accent, and status colours that always come with an icon and a word. */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.002 247);
+  --foreground: oklch(0.21 0.012 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.012 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.012 260);
+  --primary: oklch(0.52 0.105 188);
+  --primary-foreground: oklch(0.985 0.01 188);
+  --secondary: oklch(0.96 0.004 247);
+  --secondary-foreground: oklch(0.27 0.012 260);
+  --muted: oklch(0.955 0.004 247);
+  --muted-foreground: oklch(0.52 0.014 257);
+  --accent: oklch(0.955 0.012 188);
+  --accent-foreground: oklch(0.3 0.05 188);
+  --destructive: oklch(0.58 0.2 25);
+  --destructive-foreground: oklch(0.45 0.17 25);
+  --success: oklch(0.6 0.13 158);
+  --success-foreground: oklch(0.42 0.1 158);
+  --info: oklch(0.6 0.12 235);
+  --info-foreground: oklch(0.43 0.11 240);
+  --warning: oklch(0.74 0.15 70);
+  --warning-foreground: oklch(0.5 0.12 55);
+  --focus: oklch(0.52 0.105 188);
+  --focus-foreground: oklch(0.985 0.01 188);
+  --invert: oklch(0.21 0.012 260);
+  --invert-foreground: oklch(0.985 0.002 247);
+  --border: oklch(0.915 0.005 247);
+  --input: oklch(0.9 0.006 247);
+  --ring: oklch(0.52 0.105 188 / 60%);
+
+  /* Money: paid, frozen, returned, in escrow. */
+  --money-paid: oklch(0.6 0.13 158);
+  --money-frozen: oklch(0.63 0.13 232);
+  --money-returned: oklch(0.62 0.09 300);
+  --money-escrow: oklch(0.72 0.05 188);
+
+  --chart-1: var(--money-paid);
+  --chart-2: var(--money-frozen);
+  --chart-3: var(--money-returned);
+  --chart-4: var(--money-escrow);
+  --chart-5: oklch(0.7 0.14 70);
+  --chart-background: var(--card);
+  --chart-foreground: var(--foreground);
+  --chart-foreground-muted: var(--muted-foreground);
+  --chart-label: var(--muted-foreground);
+
+  --sidebar: oklch(0.975 0.003 247);
+  --hero-glow: oklch(0.52 0.105 188 / 10%);
+}
+
+.dark {
+  --background: oklch(0.155 0.008 260);
+  --foreground: oklch(0.955 0.004 247);
+  --card: oklch(0.19 0.009 260);
+  --card-foreground: oklch(0.955 0.004 247);
+  --popover: oklch(0.2 0.009 260);
+  --popover-foreground: oklch(0.955 0.004 247);
+  --primary: oklch(0.74 0.12 185);
+  --primary-foreground: oklch(0.2 0.03 188);
+  --secondary: oklch(0.24 0.01 260);
+  --secondary-foreground: oklch(0.93 0.004 247);
+  --muted: oklch(0.235 0.01 260);
+  --muted-foreground: oklch(0.7 0.012 257);
+  --accent: oklch(0.26 0.03 188);
+  --accent-foreground: oklch(0.9 0.05 185);
+  --destructive: oklch(0.66 0.19 22);
+  --destructive-foreground: oklch(0.78 0.13 22);
+  --success: oklch(0.7 0.14 158);
+  --success-foreground: oklch(0.8 0.12 158);
+  --info: oklch(0.7 0.12 235);
+  --info-foreground: oklch(0.8 0.1 235);
+  --warning: oklch(0.8 0.14 75);
+  --warning-foreground: oklch(0.85 0.12 80);
+  --focus: oklch(0.74 0.12 185);
+  --focus-foreground: oklch(0.2 0.03 188);
+  --invert: oklch(0.32 0.01 260);
+  --invert-foreground: oklch(0.985 0.002 247);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.74 0.12 185 / 55%);
+
+  --money-paid: oklch(0.72 0.14 158);
+  --money-frozen: oklch(0.72 0.12 232);
+  --money-returned: oklch(0.72 0.1 300);
+  --money-escrow: oklch(0.55 0.05 188);
+
+  --sidebar: oklch(0.17 0.008 260);
+  --hero-glow: oklch(0.74 0.12 185 / 9%);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-focus: var(--focus);
+  --color-focus-foreground: var(--focus-foreground);
+  --color-invert: var(--invert);
+  --color-invert-foreground: var(--invert-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-money-paid: var(--money-paid);
+  --color-money-frozen: var(--money-frozen);
+  --color-money-returned: var(--money-returned);
+  --color-money-escrow: var(--money-escrow);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
